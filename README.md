@@ -1,0 +1,80 @@
+# 11jelly 的学习路线博客
+
+Hugo + GitHub Pages 搭建的个人博客，纯静态、零成本、无需服务器。
+网址：`https://11jelly.github.io`
+
+## 目录结构
+
+```
+.
+├── .github/workflows/deploy.yml   # push 后自动构建并部署
+├── content/
+│   ├── _index.md                  # 首页
+│   ├── roadmap/                   # 学习路线栏目
+│   │   ├── _index.md
+│   │   └── langchain-agent.md
+│   ├── notes/                     # 学习笔记栏目
+│   │   ├── _index.md
+│   │   ├── git-notes.md
+│   │   └── first-post.md
+│   └── about.md                   # 关于页
+├── layouts/                       # 自写模板，不依赖外部主题
+├── static/css/style.css           # 样式
+├── hugo.toml                      # 站点配置
+└── .gitignore
+```
+
+## 第一次上线（只需一次）
+
+1. 打开 <https://github.com/new> 创建一个仓库：
+   - Repository name 填 `11jelly.github.io`（必须完全一致）
+   - 选 **Public**，不要勾选任何初始化选项（保持空仓库）
+
+2. 在本项目目录执行：
+
+```bash
+git init
+git add .
+git commit -m "init: 博客骨架"
+git branch -M main
+git remote add origin https://github.com/11jelly/11jelly.github.io.git
+git push -u origin main
+```
+
+3. 打开仓库页面 → **Settings** → **Pages** → Build and deployment：
+   - Source 选 **GitHub Actions**
+
+4. 等 Actions 跑完（约 1 分钟），访问 `https://11jelly.github.io` 即可看到站点。
+
+## 以后写文章
+
+学习路线：在 `content/roadmap/` 新建一个 `.md` 文件，开头写：
+
+```markdown
+---
+title: "文章标题"
+date: 2026-12-02
+description: "一句话简介"
+tags: ["标签"]
+---
+
+正文写在这里，支持标准 Markdown。
+```
+
+学习笔记放 `content/notes/`，格式相同。写完执行：
+
+```bash
+git add .
+git commit -m "post: 新文章"
+git push
+```
+
+push 后 Actions 会自动重新部署，几分钟内生效。
+
+## 本地预览（可选）
+
+安装 Hugo 后，在项目目录执行 `hugo server`，打开 <http://localhost:1313> 即可实时预览。
+
+## 绑定自定义域名（以后再说）
+
+你有高校身份，可申请 GitHub Student Developer Pack，在 Namecheap / Name.com 领取首年免费的 `.me` 域名。拿到后在仓库 Settings → Pages → Custom domain 填入域名即可。注意首年免费、第二年按原价续费。

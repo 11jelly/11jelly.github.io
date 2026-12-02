@@ -1,0 +1,29 @@
+baseURL = "https://11jelly.github.io/"
+languageCode = "zh-CN"
+title = "11jelly 的学习路线"
+enableRobotsTXT = true
+
+[params]
+  author = "王嘉莹 (11jelly)"
+  description = "记录技术学习路线与学习笔记，把学过的东西走成一条路。"
+
+[menu]
+  [[menu.main]]
+    name = "首页"
+    url = "/"
+    weight = 1
+  [[menu.main]]
+    name = "学习路线"
+    url = "/roadmap/"
+    weight = 2
+  [[menu.main]]
+    name = "学习笔记"
+    url = "/notes/"
+    weight = 3
+  [[menu.main]]
+    name = "关于"
+    url = "/about/"
+    weight = 4
+
+[taxonomies]
+  tag = "tags"
