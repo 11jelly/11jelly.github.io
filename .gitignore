@@ -4,4 +4,5 @@
 .DS_Store
 *.swp
 .idea/
-.vscode/
+
+# .vscode 目录特意纳入版本管理：插件推荐 + 一键部署任务，clone 后开箱即用

@@ -20,6 +20,7 @@ Hugo + GitHub Pages 搭建的个人博客，纯静态、零成本、无需服务
 │   └── about.md                   # 关于页
 ├── layouts/                       # 自写模板，不依赖外部主题
 ├── static/css/style.css           # 样式
+├── .vscode/                       # VS Code 配置（插件推荐 + 一键部署任务）
 ├── deploy.bat                     # Windows 双击一键部署
 ├── deploy.sh                      # Git Bash / Mac / Linux 一键部署
 ├── new-post.sh                    # 快速新建文章
@@ -82,6 +83,24 @@ push 后 Actions 会自动重新部署，几分钟内生效。
 - **Git Bash / Mac / Linux**：`./deploy.sh`
 
 脚本会自动把项目所有改动提交并推送，剩下的构建发布交给 GitHub Actions。
+
+### 用 VS Code 一站式写博客（推荐）
+
+VS Code 里能完成「拉项目 → 可视化写内容 → 一键部署」全流程：
+
+1. **拉取项目**：打开 VS Code → `Ctrl+Shift+P` → 输入 `Git: Clone` → 粘贴
+   `https://github.com/11jelly/11jelly.github.io.git` → 选一个本地文件夹。
+   （以后更新只需在 VS Code 源代码管理面板点「拉取 / Pull」）
+
+2. **装推荐插件**：首次打开项目时右下角会弹「是否安装推荐插件」，点 Install；
+   没弹就打开扩展面板搜 `@recommended` 安装。装的是 Markdown 增强 + GitHub 风格预览。
+
+3. **可视化写内容**：在 `content/notes/` 或 `content/roadmap/` 打开任意 `.md`，
+   右键 → `Open Preview to the Side`（或 `Ctrl+K V`），左边写、右边实时看效果。
+   设置已配好自动保存，不用手动按 Ctrl+S。
+
+4. **一键部署**：按 `Ctrl+Shift+B`（或菜单 Terminal → Run Build Task），
+   选「一键部署博客」即可自动提交并推送。推送后约 1 分钟刷新网站。
 
 ### 一键新建文章
 
