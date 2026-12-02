@@ -20,6 +20,9 @@ Hugo + GitHub Pages 搭建的个人博客，纯静态、零成本、无需服务
 │   └── about.md                   # 关于页
 ├── layouts/                       # 自写模板，不依赖外部主题
 ├── static/css/style.css           # 样式
+├── deploy.bat                     # Windows 双击一键部署
+├── deploy.sh                      # Git Bash / Mac / Linux 一键部署
+├── new-post.sh                    # 快速新建文章
 ├── hugo.toml                      # 站点配置
 └── .gitignore
 ```
@@ -70,6 +73,19 @@ git push
 ```
 
 push 后 Actions 会自动重新部署，几分钟内生效。
+
+### 一键部署（推荐）
+
+不想每次敲三条命令，用封装好的脚本，一次完成 commit + push：
+
+- **Windows**：双击 `deploy.bat`
+- **Git Bash / Mac / Linux**：`./deploy.sh`
+
+脚本会自动把项目所有改动提交并推送，剩下的构建发布交给 GitHub Actions。
+
+### 一键新建文章
+
+运行 `./new-post.sh`，按提示选择栏目、输入标题和简介，脚本会自动生成带好文章头信息的 `.md` 文件到对应目录。编辑完正文后，双击 `deploy.bat` 即上线。
 
 ## 本地预览（可选）
 
